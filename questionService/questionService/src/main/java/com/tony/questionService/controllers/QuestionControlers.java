@@ -10,9 +10,11 @@ import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import java.util.List;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("question")
 public class QuestionControlers {
@@ -73,7 +75,7 @@ public class QuestionControlers {
     }
 
     @PostMapping("getScore")
-    public ResponseEntity<Integer> getScore(List<Response> responses) {
+    public ResponseEntity<Integer> getScore(@RequestBody List<Response> responses) {
         Integer score = questionService.getScore(responses);
         return new ResponseEntity<>(score, HttpStatus.OK);
     }

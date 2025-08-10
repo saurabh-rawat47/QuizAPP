@@ -9,10 +9,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 
 @FeignClient("QUESTIONSERVICE")
+@RequestMapping("question")
 public interface QuizInterface {
 
     @GetMapping("generate")
@@ -24,6 +26,6 @@ public interface QuizInterface {
     public ResponseEntity<List<QuestionWrapper>> getQuestionsFromId(@RequestBody List<Integer> questionIds);
 
     @PostMapping("getScore")
-    public ResponseEntity<Integer> getScore(List<Response> responses);
+    public ResponseEntity<Integer> getScore(@RequestBody List<Response> responses);
 
 }
